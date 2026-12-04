@@ -340,8 +340,7 @@ img {
 }
 
 .slide__button img,
-.work-card__preview img,
-.work-dialog__preview img {
+.work-card__preview img {
   position: absolute;
   inset: 0;
   inline-size: 100%;
@@ -354,7 +353,6 @@ img {
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg, transparent 26%, rgb(38 38 38 / 83%) 79%);
-  box-shadow: inset 0 0 15px rgb(38 38 38 / 28%);
   content: "";
   opacity: 0;
 }
@@ -638,6 +636,18 @@ img {
   filter: brightness(.92);
 }
 
+.slide__button:focus-visible,
+.work-card__preview:focus-visible {
+  outline: none;
+}
+
+.slide__button:focus-visible .slide__title,
+.work-card__preview:focus-visible + .work-card__details h3 {
+  text-decoration: underline;
+  text-decoration-thickness: .12em;
+  text-underline-offset: .15em;
+}
+
 .work-card__details {
   padding: clamp(.3rem, calc(6 * var(--unit)), .375rem) clamp(.55rem, calc(34 * var(--unit)), 2.125rem) 0;
   font-family: var(--card-font);
@@ -741,12 +751,6 @@ img {
   color: #ffce75;
 }
 
-.site-footer__status {
-  grid-column: 1 / -1;
-  color: #d3cebd;
-  font-size: .8125rem;
-}
-
 @media (max-width: 640px) {
   .site-footer__inner {
     grid-template-columns: minmax(0, 1fr);
@@ -830,17 +834,10 @@ body:has(.cookies:not([hidden])) .site-footer {
 }
 
 .work-dialog__preview {
-  position: relative;
   align-self: start;
   inline-size: 100%;
-  aspect-ratio: 1019 / 646;
-  overflow: hidden;
+  block-size: auto;
   border-radius: var(--round);
-  background: var(--preview);
-}
-
-.work-dialog__preview img {
-  object-fit: contain;
 }
 
 .work-dialog__details {
@@ -1112,6 +1109,7 @@ body:has(.cookies:not([hidden])) .site-footer {
 .dialog-form {
   display: grid;
   gap: .9rem;
+  margin-block-start: 1rem;
 }
 
 .dialog-form__field {
