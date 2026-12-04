@@ -75,16 +75,33 @@
     </section>
 
     <section class="gallery shell" id="gallery" tabindex="-1" aria-label="Работы и студенты" data-js="tabs" data-gallery>
+      <div class="gallery-tabs" role="tablist" aria-label="Разделы галереи">
+        <button type="button" class="gallery-tabs__tab is-active" id="gallery-tab" role="tab" aria-selected="true" aria-controls="gallery-panel" data-tab>Работы</button>
+        <button type="button" class="gallery-tabs__tab" id="students-tab" role="tab" aria-selected="false" aria-controls="students-panel" tabindex="-1" data-tab>Студенты</button>
+      </div>
       <div class="gallery-tools">
         <div class="gallery-menu" data-js="menu">
-          <button type="button" class="icon-button gallery-menu__toggle" aria-label="Разделы галереи" aria-controls="gallery-menu" aria-expanded="false" data-menu-toggle>
+          <button type="button" class="icon-button gallery-menu__toggle" aria-label="Фильтры" aria-controls="gallery-menu" aria-expanded="false" data-menu-toggle>
             <img class="icon" src="images/menu.svg" alt="">
+            <span class="gallery-menu__label" aria-hidden="true">Фильтры</span>
           </button>
           <div class="gallery-menu__panel" id="gallery-menu" data-menu-panel>
-            <div class="gallery-tabs" role="tablist" aria-label="Разделы галереи">
-              <button type="button" class="gallery-tabs__tab is-active" id="gallery-tab" role="tab" aria-selected="true" aria-controls="gallery-panel" data-tab>Работы</button>
-              <button type="button" class="gallery-tabs__tab" id="students-tab" role="tab" aria-selected="false" aria-controls="students-panel" tabindex="-1" data-tab>Студенты</button>
-            </div>
+            <p class="gallery-menu__heading" aria-hidden="true">Фильтры</p>
+            <fieldset class="gallery-filter">
+              <legend>Курс</legend>
+              <button type="button" value="1" aria-pressed="false" data-gallery-filter="course">1 курс</button>
+              <button type="button" value="2" aria-pressed="false" data-gallery-filter="course">2 курс</button>
+              <button type="button" value="3" aria-pressed="false" data-gallery-filter="course">3 курс</button>
+              <button type="button" value="4" aria-pressed="false" data-gallery-filter="course">4 курс</button>
+              <button type="button" value="master" aria-pressed="false" data-gallery-filter="course">Магистратура</button>
+            </fieldset>
+            <fieldset class="gallery-filter">
+              <legend>Направление</legend>
+              <button type="button" value="graphic" aria-pressed="false" data-gallery-filter="direction">Граф. дизайн</button>
+              <button type="button" value="layout" aria-pressed="false" data-gallery-filter="direction">Вёрстка</button>
+              <button type="button" value="3d" aria-pressed="false" data-gallery-filter="direction">3D</button>
+              <button type="button" value="ux-ui" aria-pressed="false" data-gallery-filter="direction">UX/UI</button>
+            </fieldset>
           </div>
         </div>
         <form class="gallery-search" role="search" data-gallery-search>
@@ -100,84 +117,84 @@
         <h2 class="page-heading">Рекомендуемые работы</h2>
         <p class="gallery__message" data-gallery-empty role="status" hidden>По вашему запросу ничего не найдено.</p>
         <div class="work-grid" data-gallery-grid>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="3" data-direction="graphic">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Городские плакаты»" data-dialog-open="work-dialog" data-work-title="Городские плакаты" data-work-author="Анна Морозова"></button>
               <div class="work-card__details">
                 <h3>Городские плакаты</h3>
                 <p>Анна Морозова</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="2" data-direction="graphic">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Северный свет»" data-dialog-open="work-dialog" data-work-title="Северный свет" data-work-author="Илья Волков"></button>
               <div class="work-card__details">
                 <h3>Северный свет</h3>
                 <p>Илья Волков</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="4" data-direction="layout">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Музей цвета»" data-dialog-open="work-dialog" data-work-title="Музей цвета" data-work-author="Мария Лебедева"></button>
               <div class="work-card__details">
                 <h3>Музей цвета</h3>
                 <p>Мария Лебедева</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="1" data-direction="graphic">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Буквы в городе»" data-dialog-open="work-dialog" data-work-title="Буквы в городе" data-work-author="Кирилл Орлов"></button>
               <div class="work-card__details">
                 <h3>Буквы в городе</h3>
                 <p>Кирилл Орлов</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="4" data-direction="ux-ui">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Карта кампуса»" data-dialog-open="work-dialog" data-work-title="Карта кампуса" data-work-author="София Соколова"></button>
               <div class="work-card__details">
                 <h3>Карта кампуса</h3>
                 <p>София Соколова</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="master" data-direction="graphic">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Тихий час»" data-dialog-open="work-dialog" data-work-title="Тихий час" data-work-author="Артём Новиков"></button>
               <div class="work-card__details">
                 <h3>Тихий час</h3>
                 <p>Артём Новиков</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="3" data-direction="3d">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Витрина будущего»" data-dialog-open="work-dialog" data-work-title="Витрина будущего" data-work-author="Полина Козлова"></button>
               <div class="work-card__details">
                 <h3>Витрина будущего</h3>
                 <p>Полина Козлова</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card>
+            <article class="work-card" data-gallery-card data-course="2" data-direction="layout">
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Открытая мастерская»" data-dialog-open="work-dialog" data-work-title="Открытая мастерская" data-work-author="Даниил Попов"></button>
               <div class="work-card__details">
                 <h3>Открытая мастерская</h3>
                 <p>Даниил Попов</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card data-gallery-extra hidden>
+            <article class="work-card" data-gallery-card data-course="3" data-direction="ux-ui" data-gallery-extra hidden>
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Новые маршруты»" data-dialog-open="work-dialog" data-work-title="Новые маршруты" data-work-author="Анна Морозова"></button>
               <div class="work-card__details">
                 <h3>Новые маршруты</h3>
                 <p>Анна Морозова</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card data-gallery-extra hidden>
+            <article class="work-card" data-gallery-card data-course="2" data-direction="graphic" data-gallery-extra hidden>
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Линии и ритм»" data-dialog-open="work-dialog" data-work-title="Линии и ритм" data-work-author="Илья Волков"></button>
               <div class="work-card__details">
                 <h3>Линии и ритм</h3>
                 <p>Илья Волков</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card data-gallery-extra hidden>
+            <article class="work-card" data-gallery-card data-course="4" data-direction="3d" data-gallery-extra hidden>
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Маленькие формы»" data-dialog-open="work-dialog" data-work-title="Маленькие формы" data-work-author="Мария Лебедева"></button>
               <div class="work-card__details">
                 <h3>Маленькие формы</h3>
                 <p>Мария Лебедева</p>
               </div>
             </article>
-            <article class="work-card" data-gallery-card data-gallery-extra hidden>
+            <article class="work-card" data-gallery-card data-course="1" data-direction="graphic" data-gallery-extra hidden>
               <button type="button" class="work-card__preview" aria-label="Открыть работу «Звуки улиц»" data-dialog-open="work-dialog" data-work-title="Звуки улиц" data-work-author="Кирилл Орлов"></button>
               <div class="work-card__details">
                 <h3>Звуки улиц</h3>
@@ -238,8 +255,22 @@
     </section>
   </main>
 
-  <footer class="site-footer shell">
-    <p data-js-status>Проверяем подключение…</p>
+  <footer class="site-footer">
+    <div class="site-footer__inner shell">
+      <section aria-labelledby="footer-about">
+        <h2 id="footer-about">О кафедре</h2>
+        <p>Кафедра компьютерного дизайна РТУ МИРЭА. Галерея учебных работ студентов.</p>
+      </section>
+      <section id="contacts" aria-labelledby="footer-contacts">
+        <h2 id="footer-contacts">Контакты</h2>
+        <address>
+          <p>Приёмная комиссия РТУ МИРЭА</p>
+          <a href="mailto:pk@mirea.ru">pk@mirea.ru</a>
+          <a href="tel:+74993222030">+7 (499) 322-20-30</a>
+        </address>
+      </section>
+      <p class="site-footer__status" data-js-status>Проверяем подключение…</p>
+    </div>
   </footer>
 
   <aside class="cookies" aria-labelledby="cookies-title" data-js="cookies" hidden>
@@ -266,7 +297,7 @@
         </div>
         <div class="accordion__item">
           <h3><button type="button" class="accordion__toggle" id="about-students-toggle" aria-expanded="false" aria-controls="about-students" data-accordion-toggle>Где посмотреть список авторов?</button></h3>
-          <p id="about-students" aria-labelledby="about-students-toggle" hidden>Откройте раздел «Студенты» в шапке сайта или в меню рядом с поиском.</p>
+          <p id="about-students" aria-labelledby="about-students-toggle" hidden>Откройте раздел «Студенты» в шапке сайта.</p>
         </div>
       </div>
     </div>
@@ -328,12 +359,50 @@
     </div>
   </dialog>
 
-  <dialog class="dialog dialog--work" id="work-dialog" aria-labelledby="work-dialog-title" data-js="modal">
-    <div class="dialog__body">
-      <button type="button" class="dialog__close" aria-label="Закрыть" data-dialog-close autofocus>×</button>
-      <h2 id="work-dialog-title" data-work-dialog-title>Работа студента</h2>
-      <p class="dialog__intro" data-work-dialog-author></p>
-      <div class="dialog__preview" aria-hidden="true"></div>
+  <dialog class="dialog dialog--work" id="work-dialog" aria-labelledby="work-dialog-title" data-js="modal" data-work-preview>
+    <div class="dialog__body work-dialog__body">
+      <button type="button" class="dialog__close work-dialog__close" aria-label="Закрыть" data-dialog-close autofocus>
+        <svg viewBox="1689 202 38 40" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M1718.88 206.025C1720.25 204.659 1722.47 204.659 1723.83 206.025C1725.2 207.392 1725.2 209.608 1723.83 210.975L1712.88 221.929L1723.83 232.883C1725.2 234.25 1725.2 236.466 1723.83 237.833C1722.47 239.2 1720.25 239.2 1718.88 237.833L1707.93 226.878L1696.97 237.833C1695.61 239.2 1693.39 239.2 1692.03 237.833C1690.66 236.466 1690.66 234.25 1692.03 232.883L1702.98 221.929L1692.03 210.975C1690.66 209.608 1690.66 207.392 1692.03 206.025C1693.39 204.659 1695.61 204.659 1696.97 206.025L1707.93 216.979L1718.88 206.025Z"></path>
+        </svg>
+      </button>
+      <div class="work-dialog__columns">
+        <div class="work-dialog__preview" aria-hidden="true"></div>
+        <div class="work-dialog__details">
+          <h2 id="work-dialog-title" data-work-dialog-title>Работа студента</h2>
+          <p class="work-dialog__author" data-work-dialog-author></p>
+          <p class="work-dialog__date"><time datetime="2025-05-05" data-work-dialog-date>05.05.2025</time></p>
+          <p class="work-dialog__description" data-work-dialog-description></p>
+          <p class="work-dialog__contacts">Контакты автора не указаны.</p>
+        </div>
+      </div>
+      <section class="work-dialog__comments" aria-labelledby="work-comments-title">
+        <div class="work-dialog__comments-bar">
+          <div class="work-dialog__comments-line">
+            <h3 id="work-comments-title">Комментарии</h3>
+            <div class="work-dialog__stats">
+              <p class="work-dialog__metric">
+                <span class="sr-only">Просмотров:</span>
+                <span data-work-views>0</span>
+                <svg class="work-dialog__eye" viewBox="0 0 84 40" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                  <ellipse cx="42" cy="20" rx="39" ry="17.5" stroke-width="3"></ellipse>
+                  <circle cx="42.5" cy="20" r="7.5" stroke-width="2"></circle>
+                </svg>
+              </p>
+              <button type="button" class="work-dialog__metric work-dialog__like" aria-label="Нравится" aria-pressed="false" aria-describedby="work-dialog-like-count" data-work-like>
+                <span id="work-dialog-like-count"><span class="sr-only">Отметок «Нравится»:</span> <span data-work-likes>0</span></span>
+                <svg class="work-dialog__heart" viewBox="1147 879 70 63" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" focusable="false">
+                  <path d="M1154.92 887.233C1161.51 880.648 1172.19 880.647 1178.77 887.233L1181.56 890.026L1183.61 887.981C1190.38 881.208 1201.36 881.208 1208.14 887.981C1214.91 894.754 1214.91 905.736 1208.14 912.509L1182.25 938.402L1154.92 911.08C1148.34 904.495 1148.34 893.818 1154.92 887.233Z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <ul class="work-dialog__comments-list">
+          <li><span class="work-dialog__avatar" aria-hidden="true"></span><p>Блин это очень круто</p></li>
+          <li><span class="work-dialog__avatar" aria-hidden="true"></span><p>Как всегда имба</p></li>
+        </ul>
+      </section>
     </div>
   </dialog>
 </body>

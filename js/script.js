@@ -172,10 +172,144 @@ function initSlider(slider) {
   render();
 }
 
+function initWorkPreview(dialog) {
+  const title = dialog.querySelector('[data-work-dialog-title]');
+  const author = dialog.querySelector('[data-work-dialog-author]');
+  const date = dialog.querySelector('[data-work-dialog-date]');
+  const description = dialog.querySelector('[data-work-dialog-description]');
+  const views = dialog.querySelector('[data-work-views]');
+  const like = dialog.querySelector('[data-work-like]');
+  const likes = like.querySelector('[data-work-likes]');
+
+  const projects = new Map([
+    ['Городские плакаты', {
+      date: '2025-05-05',
+      description: 'Серия афиш о городе, в которой типографика повторяет ритм улиц и маршрутов.',
+      views: 102,
+      likes: 67,
+    }],
+    ['Северный свет', {
+      date: '2025-05-07',
+      description: 'Фирменный стиль культурного фестиваля на основе холодной палитры и световых градиентов.',
+      views: 88,
+      likes: 45,
+    }],
+    ['Музей цвета', {
+      date: '2025-05-12',
+      description: 'Графическая айдентика выставки о цвете и его восприятии в разных материалах.',
+      views: 114,
+      likes: 72,
+    }],
+    ['Буквы в городе', {
+      date: '2025-05-13',
+      description: 'Типографическое исследование городских вывесок с подборкой исторических и современных примеров.',
+      views: 74,
+      likes: 36,
+    }],
+    ['Карта кампуса', {
+      date: '2025-05-15',
+      description: 'Схема навигации по кампусу с системой пиктограмм и цветовым обозначением корпусов.',
+      views: 90,
+      likes: 49,
+    }],
+    ['Тихий час', {
+      date: '2025-05-16',
+      description: 'Оформление серии иллюстраций о коротких паузах и повседневных предметах.',
+      views: 63,
+      likes: 34,
+    }],
+    ['Витрина будущего', {
+      date: '2025-05-20',
+      description: 'Концепция выставочной витрины с модульной композицией и меняющимся освещением.',
+      views: 106,
+      likes: 58,
+    }],
+    ['Открытая мастерская', {
+      date: '2025-05-22',
+      description: 'Визуальная система для серии практикумов, от афиш и расписания до оформления рабочего пространства.',
+      views: 81,
+      likes: 42,
+    }],
+    ['Новые маршруты', {
+      date: '2025-05-26',
+      description: 'Серия складных карт для пеших прогулок по городу с иллюстрациями мест и ориентиров.',
+      views: 56,
+      likes: 27,
+    }],
+    ['Линии и ритм', {
+      date: '2025-05-29',
+      description: 'Графическая серия, в которой изменение масштаба и интервалов задаёт визуальный ритм.',
+      views: 96,
+      likes: 53,
+    }],
+    ['Маленькие формы', {
+      date: '2025-06-02',
+      description: 'Эксперименты с простыми объёмами и их компоновкой в предметных композициях.',
+      views: 82,
+      likes: 46,
+    }],
+    ['Звуки улиц', {
+      date: '2025-06-04',
+      description: 'Серия плакатов, которая передаёт структуру городских шумов через контраст, цвет и повтор.',
+      views: 77,
+      likes: 39,
+    }],
+  ]);
+  const storageKey = 'practice-3-4:work-likes';
+  const viewed = new Map();
+  let liked = new Set();
+  let projectTitle = '';
+  let baseLikes = 0;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(saved)) liked = new Set(saved);
+  } catch {
+    // Likes still work for this visit when browser storage is unavailable.
+  }
+
+  function renderLike() {
+    const pressed = liked.has(projectTitle);
+    like.setAttribute('aria-pressed', String(pressed));
+    likes.textContent = baseLikes + Number(pressed);
+  }
+
+  like.addEventListener('click', () => {
+    if (liked.has(projectTitle)) liked.delete(projectTitle);
+    else liked.add(projectTitle);
+
+    renderLike();
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...liked]));
+    } catch {
+      // The pressed state is already reflected in the current page.
+    }
+  });
+
+  return function prepareWork(button) {
+    projectTitle = button.dataset.workTitle || 'Работа студента';
+    const project = projects.get(projectTitle);
+    const viewCount = (viewed.get(projectTitle) ?? project?.views ?? 0) + 1;
+    viewed.set(projectTitle, viewCount);
+    baseLikes = project?.likes ?? 0;
+
+    title.textContent = projectTitle;
+    author.textContent = button.dataset.workAuthor || '';
+    date.parentElement.hidden = !project?.date;
+    if (project?.date) {
+      date.dateTime = project.date;
+      date.textContent = project.date.split('-').reverse().join('.');
+    }
+    description.textContent = project?.description || 'Учебный проект студента кафедры компьютерного дизайна.';
+    views.textContent = viewCount;
+
+    renderLike();
+  };
+}
+
 function initDialog(dialog, openers) {
-  const workTitle = dialog.querySelector('[data-work-dialog-title]');
-  const workAuthor = dialog.querySelector('[data-work-dialog-author]');
-  const workImage = dialog.querySelector('[data-work-dialog-image]');
+  const prepareWork = dialog.hasAttribute('data-work-preview') ? initWorkPreview(dialog) : null;
   let opener = null;
 
   openers.forEach((button) => {
@@ -184,19 +318,9 @@ function initDialog(dialog, openers) {
     button.addEventListener('click', () => {
       if (dialog.open) return;
       opener = button;
-
-      if (workTitle) workTitle.textContent = button.dataset.workTitle || '';
-      if (workAuthor) workAuthor.textContent = button.dataset.workAuthor || '';
-      if (workImage) {
-        const image = button.querySelector('img');
-        if (image) {
-          workImage.src = image.currentSrc || image.src;
-          workImage.alt = image.alt;
-        }
-        workImage.hidden = !image;
-      }
-
+      prepareWork?.(button);
       dialog.showModal();
+      if (prepareWork) dialog.scrollTop = 0;
     });
   });
 
@@ -326,12 +450,14 @@ function initGallery(gallery) {
   const input = search?.querySelector('input[type="search"]');
   const more = gallery.querySelector('[data-gallery-more]');
   const empty = gallery.querySelector('[data-gallery-empty]');
+  const filterToggle = gallery.querySelector('.gallery-menu__toggle');
+  const filters = Array.from(gallery.querySelectorAll('[data-gallery-filter]'));
   const cards = Array.from(gallery.querySelectorAll('[data-gallery-card]'));
-  const firstExtra = cards.find((card) => card.hasAttribute('data-gallery-extra'));
   if (!input || !cards.length) return;
 
   const resultsPanel = cards[0].closest('[role="tabpanel"]');
   const resultsTab = document.getElementById(resultsPanel?.getAttribute('aria-labelledby'));
+  const initialLimit = cards.filter((card) => !card.hasAttribute('data-gallery-extra')).length || cards.length;
 
   const indexedCards = cards.map((card) => {
     const details = card.matches('[data-work-title]') ? card : card.querySelector('[data-work-title]');
@@ -341,24 +467,38 @@ function initGallery(gallery) {
 
     return {
       card,
-      extra: card.hasAttribute('data-gallery-extra'),
+      course: card.dataset.course,
+      direction: card.dataset.direction,
       keywords: keywords.toLocaleLowerCase('ru'),
     };
   });
 
   let expanded = false;
 
+  function isSelected(filter) {
+    return filter.getAttribute('aria-pressed') === 'true';
+  }
+
   function render() {
     const query = input.value.trim().toLocaleLowerCase('ru');
-    let visible = 0;
+    const course = filters.find((filter) => filter.dataset.galleryFilter === 'course' && isSelected(filter))?.value;
+    const direction = filters.find((filter) => filter.dataset.galleryFilter === 'direction' && isSelected(filter))?.value;
+    const matches = indexedCards
+      .filter((entry) => (!course || course === entry.course)
+        && (!direction || direction === entry.direction)
+        && entry.keywords.includes(query))
+      .map(({ card }) => card);
+    const visible = new Set(expanded ? matches : matches.slice(0, initialLimit));
 
-    indexedCards.forEach(({ card, extra, keywords }) => {
-      card.hidden = query ? !keywords.includes(query) : extra && !expanded;
-      if (!card.hidden) visible += 1;
+    cards.forEach((card) => {
+      card.hidden = !visible.has(card);
     });
 
-    if (more) more.hidden = expanded || Boolean(query) || !firstExtra;
-    if (empty) empty.hidden = visible > 0;
+    filterToggle?.classList.toggle('has-filters', Boolean(course || direction));
+    if (more) more.hidden = matches.length === visible.size;
+    if (empty) empty.hidden = visible.size > 0;
+
+    return matches;
   }
 
   function showResults() {
@@ -371,11 +511,25 @@ function initGallery(gallery) {
     event.preventDefault();
     showResults();
   });
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const selected = !isSelected(filter);
+
+      filters.forEach((option) => {
+        if (option.dataset.galleryFilter === filter.dataset.galleryFilter) {
+          option.setAttribute('aria-pressed', String(option === filter && selected));
+        }
+      });
+
+      render();
+    });
+  });
+
   more?.addEventListener('click', () => {
     expanded = true;
-    render();
-    const focusTarget = firstExtra?.matches('button, a[href]') ? firstExtra : firstExtra?.querySelector('button, a[href]');
-    focusTarget?.focus();
+    const firstNewCard = render()[initialLimit];
+    firstNewCard?.querySelector('button, a[href]')?.focus();
   });
 
   render();
