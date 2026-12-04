@@ -138,6 +138,7 @@ function initSlider(slider) {
   if (!slides.length || !previous || !next || !count) return;
 
   const positions = ['current', 'next', 'following'];
+  const track = slides[0].parentElement;
   let current = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
 
   function render() {
@@ -155,7 +156,9 @@ function initSlider(slider) {
       else slide.removeAttribute('aria-current');
     });
 
-    slides[current].parentElement.append(...visibleSlides);
+    track.append(...visibleSlides);
+    const peek = slides[(current + positions.length) % slides.length].querySelector('img');
+    track.style.setProperty('--slide-peek', slides.length > positions.length && peek ? `url("${peek.src}")` : 'none');
     count.textContent = `${current + 1} / ${slides.length}`;
   }
 
@@ -177,9 +180,15 @@ function initWorkPreview(dialog) {
   const author = dialog.querySelector('[data-work-dialog-author]');
   const date = dialog.querySelector('[data-work-dialog-date]');
   const description = dialog.querySelector('[data-work-dialog-description]');
+  const image = dialog.querySelector('[data-work-dialog-image]');
   const views = dialog.querySelector('[data-work-views]');
   const like = dialog.querySelector('[data-work-like]');
   const likes = like.querySelector('[data-work-likes]');
+  const galleryImages = new Map(
+    Array.from(document.querySelectorAll('[data-gallery-card] [data-work-title]'), (button) => (
+      [button.dataset.workTitle, button.querySelector('img')]
+    )),
+  );
 
   const projects = new Map([
     ['Городские плакаты', {
@@ -290,6 +299,7 @@ function initWorkPreview(dialog) {
   return function prepareWork(button) {
     projectTitle = button.dataset.workTitle || 'Работа студента';
     const project = projects.get(projectTitle);
+    const artwork = button.querySelector('img') || galleryImages.get(projectTitle);
     const viewCount = (viewed.get(projectTitle) ?? project?.views ?? 0) + 1;
     viewed.set(projectTitle, viewCount);
     baseLikes = project?.likes ?? 0;
@@ -303,6 +313,12 @@ function initWorkPreview(dialog) {
     }
     description.textContent = project?.description || 'Учебный проект студента кафедры компьютерного дизайна.';
     views.textContent = viewCount;
+
+    image.hidden = !artwork;
+    if (artwork) {
+      image.src = artwork.getAttribute('src');
+      image.alt = artwork.alt;
+    }
 
     renderLike();
   };

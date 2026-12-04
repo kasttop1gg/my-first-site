@@ -301,7 +301,9 @@ img {
   content: "";
   order: 4;
   border-radius: var(--round) 0 0 var(--round);
-  background: linear-gradient(90deg, #f3f0e2, var(--paper));
+  background:
+    linear-gradient(90deg, rgb(255 252 235 / 52%), var(--paper)),
+    var(--slide-peek, url("../images/works/lines-and-rhythm.webp")) left center / auto 100% no-repeat;
 }
 
 .slider__arrow {
@@ -337,10 +339,21 @@ img {
   isolation: isolate;
 }
 
+.slide__button img,
+.work-card__preview img,
+.work-dialog__preview img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 .slide__button::before {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 53%, rgb(38 38 38 / 60%) 76%);
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 26%, rgb(38 38 38 / 83%) 79%);
   box-shadow: inset 0 0 15px rgb(38 38 38 / 28%);
   content: "";
   opacity: 0;
@@ -349,6 +362,7 @@ img {
 .slide__title {
   position: absolute;
   inset: auto 0 0;
+  z-index: 2;
   display: block;
   max-inline-size: 100%;
   padding: .4em .5em;
@@ -609,16 +623,19 @@ img {
 }
 
 .work-card__preview {
+  position: relative;
   display: block;
   inline-size: 100%;
   aspect-ratio: 368 / 230;
+  overflow: hidden;
+  padding: 0;
   border: 0;
   border-radius: var(--round);
   background: var(--preview);
 }
 
-.work-card__preview:hover {
-  background: #cbcbc9;
+.work-card__preview:hover img {
+  filter: brightness(.92);
 }
 
 .work-card__details {
@@ -813,11 +830,17 @@ body:has(.cookies:not([hidden])) .site-footer {
 }
 
 .work-dialog__preview {
+  position: relative;
   align-self: start;
   inline-size: 100%;
   aspect-ratio: 1019 / 646;
+  overflow: hidden;
   border-radius: var(--round);
   background: var(--preview);
+}
+
+.work-dialog__preview img {
+  object-fit: contain;
 }
 
 .work-dialog__details {
@@ -944,11 +967,42 @@ body:has(.cookies:not([hidden])) .site-footer {
 }
 
 .work-dialog__avatar {
+  position: relative;
   flex: none;
   inline-size: clamp(2rem, calc(55 * var(--unit)), 3.4375rem);
   aspect-ratio: 1;
+  overflow: hidden;
   border-radius: 50%;
-  background: var(--preview);
+  background: #e9dfc8;
+  color: #847350;
+}
+
+.work-dialog__comments-list li:nth-child(even) .work-dialog__avatar {
+  background: #dae3e9;
+  color: #6a7e8a;
+}
+
+.work-dialog__avatar::before,
+.work-dialog__avatar::after {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  background: currentColor;
+  content: "";
+}
+
+.work-dialog__avatar::before {
+  inset-block-start: 18%;
+  inline-size: 31%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.work-dialog__avatar::after {
+  inset-block-start: 53%;
+  inline-size: 61%;
+  block-size: 57%;
+  border-radius: 50% 50% 0 0;
 }
 
 @media (max-width: 760px) {

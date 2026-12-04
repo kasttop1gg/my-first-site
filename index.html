@@ -42,27 +42,32 @@
         </button>
         <div class="slider__track" id="featured-slides">
           <article class="slide is-active" data-position="current" aria-current="true" data-slide>
-            <button type="button" class="slide__button" data-dialog-open="work-dialog" data-work-title="Городские плакаты" data-work-author="Анна Морозова">
+            <button type="button" class="slide__button" aria-label="Открыть работу «Городские плакаты»" aria-describedby="slide-image-city-posters" data-dialog-open="work-dialog" data-work-title="Городские плакаты" data-work-author="Анна Морозова">
+              <img id="slide-image-city-posters" src="images/works/city-posters.webp" alt="Три красно-синие афиши с буквами и городскими зданиями на бетонной стене" fetchpriority="high" decoding="async">
               <span class="slide__title">Городские плакаты</span>
             </button>
           </article>
           <article class="slide" data-position="next" data-slide>
-            <button type="button" class="slide__button" data-dialog-open="work-dialog" data-work-title="Музей цвета" data-work-author="Мария Лебедева">
+            <button type="button" class="slide__button" aria-label="Открыть работу «Музей цвета»" aria-describedby="slide-image-color-museum" data-dialog-open="work-dialog" data-work-title="Музей цвета" data-work-author="Мария Лебедева">
+              <img id="slide-image-color-museum" src="images/works/color-museum.webp" alt="Выставочный зал с синим, жёлтым и красным панно и буклетом на постаменте" decoding="async">
               <span class="slide__title">Музей цвета</span>
             </button>
           </article>
           <article class="slide" data-position="following" data-slide>
-            <button type="button" class="slide__button" data-dialog-open="work-dialog" data-work-title="Витрина будущего" data-work-author="Полина Козлова">
+            <button type="button" class="slide__button" aria-label="Открыть работу «Витрина будущего»" aria-describedby="slide-image-future-window" data-dialog-open="work-dialog" data-work-title="Витрина будущего" data-work-author="Полина Козлова">
+              <img id="slide-image-future-window" src="images/works/future-window.webp" alt="Освещённая витрина с фиолетовой скульптурой и прозрачными оранжевыми подставками" decoding="async">
               <span class="slide__title">Витрина будущего</span>
             </button>
           </article>
           <article class="slide" hidden data-slide>
-            <button type="button" class="slide__button" data-dialog-open="work-dialog" data-work-title="Линии и ритм" data-work-author="Илья Волков">
+            <button type="button" class="slide__button" aria-label="Открыть работу «Линии и ритм»" aria-describedby="slide-image-lines-and-rhythm" data-dialog-open="work-dialog" data-work-title="Линии и ритм" data-work-author="Илья Волков">
+              <img id="slide-image-lines-and-rhythm" src="images/works/lines-and-rhythm.webp" alt="Чёрные волнистые линии на кремовых листах бумаги" loading="lazy" decoding="async">
               <span class="slide__title">Линии и ритм</span>
             </button>
           </article>
           <article class="slide" hidden data-slide>
-            <button type="button" class="slide__button" data-dialog-open="work-dialog" data-work-title="Маленькие формы" data-work-author="Мария Лебедева">
+            <button type="button" class="slide__button" aria-label="Открыть работу «Маленькие формы»" aria-describedby="slide-image-small-forms" data-dialog-open="work-dialog" data-work-title="Маленькие формы" data-work-author="Мария Лебедева">
+              <img id="slide-image-small-forms" src="images/works/small-forms.webp" alt="Три керамические фигуры в форме арки, полумесяца и клина" loading="lazy" decoding="async">
               <span class="slide__title">Маленькие формы</span>
             </button>
           </article>
@@ -118,84 +123,108 @@
         <p class="gallery__message" data-gallery-empty role="status" hidden>По вашему запросу ничего не найдено.</p>
         <div class="work-grid" data-gallery-grid>
             <article class="work-card" data-gallery-card data-course="3" data-direction="graphic">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Городские плакаты»" data-dialog-open="work-dialog" data-work-title="Городские плакаты" data-work-author="Анна Морозова"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Городские плакаты»" aria-describedby="work-image-city-posters" data-dialog-open="work-dialog" data-work-title="Городские плакаты" data-work-author="Анна Морозова">
+                <img id="work-image-city-posters" src="images/works/city-posters.webp" alt="Три красно-синие афиши с буквами и городскими зданиями на бетонной стене" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Городские плакаты</h3>
                 <p>Анна Морозова</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="2" data-direction="graphic">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Северный свет»" data-dialog-open="work-dialog" data-work-title="Северный свет" data-work-author="Илья Волков"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Северный свет»" aria-describedby="work-image-northern-light" data-dialog-open="work-dialog" data-work-title="Северный свет" data-work-author="Илья Волков">
+                <img id="work-image-northern-light" src="images/works/northern-light.webp" alt="Синие билеты и буклеты с северным сиянием над горами" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Северный свет</h3>
                 <p>Илья Волков</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="4" data-direction="layout">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Музей цвета»" data-dialog-open="work-dialog" data-work-title="Музей цвета" data-work-author="Мария Лебедева"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Музей цвета»" aria-describedby="work-image-color-museum" data-dialog-open="work-dialog" data-work-title="Музей цвета" data-work-author="Мария Лебедева">
+                <img id="work-image-color-museum" src="images/works/color-museum.webp" alt="Выставочный зал с синим, жёлтым и красным панно и буклетом на постаменте" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Музей цвета</h3>
                 <p>Мария Лебедева</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="1" data-direction="graphic">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Буквы в городе»" data-dialog-open="work-dialog" data-work-title="Буквы в городе" data-work-author="Кирилл Орлов"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Буквы в городе»" aria-describedby="work-image-city-letters" data-dialog-open="work-dialog" data-work-title="Буквы в городе" data-work-author="Кирилл Орлов">
+                <img id="work-image-city-letters" src="images/works/city-letters.webp" alt="Старинные металлические буквы кириллицы с красной и кремовой краской" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Буквы в городе</h3>
                 <p>Кирилл Орлов</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="4" data-direction="ux-ui">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Карта кампуса»" data-dialog-open="work-dialog" data-work-title="Карта кампуса" data-work-author="София Соколова"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Карта кампуса»" aria-describedby="work-image-campus-map" data-dialog-open="work-dialog" data-work-title="Карта кампуса" data-work-author="София Соколова">
+                <img id="work-image-campus-map" src="images/works/campus-map.webp" alt="Изометрическая карта кампуса с синим маршрутом и пиктограммами" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Карта кампуса</h3>
                 <p>София Соколова</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="master" data-direction="graphic">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Тихий час»" data-dialog-open="work-dialog" data-work-title="Тихий час" data-work-author="Артём Новиков"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Тихий час»" aria-describedby="work-image-quiet-hour" data-dialog-open="work-dialog" data-work-title="Тихий час" data-work-author="Артём Новиков">
+                <img id="work-image-quiet-hour" src="images/works/quiet-hour.webp" alt="Чашка чая, раскрытая книга и комнатное растение в свете из окна" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Тихий час</h3>
                 <p>Артём Новиков</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="3" data-direction="3d">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Витрина будущего»" data-dialog-open="work-dialog" data-work-title="Витрина будущего" data-work-author="Полина Козлова"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Витрина будущего»" aria-describedby="work-image-future-window" data-dialog-open="work-dialog" data-work-title="Витрина будущего" data-work-author="Полина Козлова">
+                <img id="work-image-future-window" src="images/works/future-window.webp" alt="Освещённая витрина с фиолетовой скульптурой и прозрачными оранжевыми подставками" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Витрина будущего</h3>
                 <p>Полина Козлова</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="2" data-direction="layout">
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Открытая мастерская»" data-dialog-open="work-dialog" data-work-title="Открытая мастерская" data-work-author="Даниил Попов"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Открытая мастерская»" aria-describedby="work-image-open-workshop" data-dialog-open="work-dialog" data-work-title="Открытая мастерская" data-work-author="Даниил Попов">
+                <img id="work-image-open-workshop" src="images/works/open-workshop.webp" alt="Самодельные журналы, печатные оттиски и образцы бумаги на столе мастерской" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Открытая мастерская</h3>
                 <p>Даниил Попов</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="3" data-direction="ux-ui" data-gallery-extra hidden>
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Новые маршруты»" data-dialog-open="work-dialog" data-work-title="Новые маршруты" data-work-author="Анна Морозова"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Новые маршруты»" aria-describedby="work-image-new-routes" data-dialog-open="work-dialog" data-work-title="Новые маршруты" data-work-author="Анна Морозова">
+                <img id="work-image-new-routes" src="images/works/new-routes.webp" alt="Складная карта городских маршрутов и два карманных путеводителя" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Новые маршруты</h3>
                 <p>Анна Морозова</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="2" data-direction="graphic" data-gallery-extra hidden>
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Линии и ритм»" data-dialog-open="work-dialog" data-work-title="Линии и ритм" data-work-author="Илья Волков"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Линии и ритм»" aria-describedby="work-image-lines-and-rhythm" data-dialog-open="work-dialog" data-work-title="Линии и ритм" data-work-author="Илья Волков">
+                <img id="work-image-lines-and-rhythm" src="images/works/lines-and-rhythm.webp" alt="Чёрные волнистые линии на кремовых листах бумаги" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Линии и ритм</h3>
                 <p>Илья Волков</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="4" data-direction="3d" data-gallery-extra hidden>
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Маленькие формы»" data-dialog-open="work-dialog" data-work-title="Маленькие формы" data-work-author="Мария Лебедева"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Маленькие формы»" aria-describedby="work-image-small-forms" data-dialog-open="work-dialog" data-work-title="Маленькие формы" data-work-author="Мария Лебедева">
+                <img id="work-image-small-forms" src="images/works/small-forms.webp" alt="Три керамические фигуры в форме арки, полумесяца и клина" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Маленькие формы</h3>
                 <p>Мария Лебедева</p>
               </div>
             </article>
             <article class="work-card" data-gallery-card data-course="1" data-direction="graphic" data-gallery-extra hidden>
-              <button type="button" class="work-card__preview" aria-label="Открыть работу «Звуки улиц»" data-dialog-open="work-dialog" data-work-title="Звуки улиц" data-work-author="Кирилл Орлов"></button>
+              <button type="button" class="work-card__preview" aria-label="Открыть работу «Звуки улиц»" aria-describedby="work-image-street-sounds" data-dialog-open="work-dialog" data-work-title="Звуки улиц" data-work-author="Кирилл Орлов">
+                <img id="work-image-street-sounds" src="images/works/street-sounds.webp" alt="Оранжевая звуковая волна на фиолетовом плакате с городскими фотографиями" loading="lazy" decoding="async">
+              </button>
               <div class="work-card__details">
                 <h3>Звуки улиц</h3>
                 <p>Кирилл Орлов</p>
@@ -367,7 +396,9 @@
         </svg>
       </button>
       <div class="work-dialog__columns">
-        <div class="work-dialog__preview" aria-hidden="true"></div>
+        <div class="work-dialog__preview">
+          <img src="images/works/city-posters.webp" alt="Три красно-синие афиши с буквами и городскими зданиями на бетонной стене" decoding="async" data-work-dialog-image>
+        </div>
         <div class="work-dialog__details">
           <h2 id="work-dialog-title" data-work-dialog-title>Работа студента</h2>
           <p class="work-dialog__author" data-work-dialog-author></p>
